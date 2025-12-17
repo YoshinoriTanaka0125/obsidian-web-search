@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Obsidian Vault Search</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Left Sidebar: Search & Filters -->
+    <aside class="sidebar">
+      <header>
+        <h1>🔍 Obsidian Search</h1>
+      </header>
+
+      <!-- Search Section -->
+      <section class="search-section">
+        <div class="search-box">
+          <input
+            type="text"
+            id="searchQuery"
+            placeholder="検索クエリを入力..."
+            autocomplete="off"
+          >
+          <button id="searchBtn" onclick="performSearch()">検索</button>
+        </div>
+
+        <div class="search-options">
+          <label class="radio-label">
+            <input type="radio" name="searchMode" value="keyword" checked>
+            <span>キーワード</span>
+          </label>
+          <label class="radio-label">
+            <input type="radio" name="searchMode" value="semantic">
+            <span>セマンティック</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Filter Section -->
+      <section class="filter-section">
+        <h3>🔧 フィルタ (カンマ区切りで複数可)</h3>
+        <div class="filter-inputs">
+          <label>
+            <span>フォルダで絞り込み (OR)</span>
+            <input type="text" id="folderFilter" placeholder="projects/, .claude/" oninput="applyFilters()">
+          </label>
+          <label>
+            <span>キーワードで絞り込み (AND)</span>
+            <input type="text" id="keywordFilter" placeholder="Claude, API" oninput="applyFilters()">
+          </label>
+          <label>
+            <span>除外キーワード</span>
+            <input type="text" id="excludeFilter" placeholder="draft, old" oninput="applyFilters()">
+          </label>
+          <label>
+            <span>除外フォルダ</span>
+            <input type="text" id="excludeFolderFilter" placeholder="archive/, .trash/" oninput="applyFilters()">
+          </label>
+        </div>
+      </section>
+
+      <!-- Settings Panel (collapsible) -->
+      <details class="settings-panel">
+        <summary>⚙️ Settings</summary>
+        <div class="settings-content">
+          <label>
+            API Key:
+            <input type="password" id="apiKey" value="eefb15fdd6acca89528f15231b3932baa1c609fd1dc64c283f41684acbfff805">
+          </label>
+          <label>
+            API URL:
+            <input type="text" id="apiUrl" value="http://127.0.0.1:27123">
+          </label>
+          <label>
+            Path Mappings (JSON):
+            <textarea id="pathMappings" rows="3" placeholder='{"projects/": "C:\\Users\\yoshi\\projects\\"}'>{
+  "projects/": "C:\\Users\\yoshi\\projects\\",
+  "Claude/": "C:\\Users\\yoshi\\.claude\\",
+  "Documents/": "D:\\Users\\yoshi\\OneDrive\\Documents\\"
+}</textarea>
+          </label>
+          <label>
+            デフォルト除外フォルダ (改行区切り):
+            <textarea id="excludeFolders" rows="2" placeholder="archive/&#10;.trash/"></textarea>
+          </label>
+          <label>
+            検索結果上限 (空欄=無制限):
+            <input type="number" id="resultLimit" placeholder="無制限" min="1" max="500">
+          </label>
+        </div>
+      </details>
+    </aside>
+
+    <!-- Resize Handle -->
+    <div class="resize-handle" id="resizeHandle"></div>
+
+    <!-- Main Content: Results -->
+    <main class="main-content">
+      <div id="resultsHeader" class="results-header hidden">
+        <span><span id="resultsCount">0件</span>の検索結果 (<span id="filteredCount">0件</span>表示中)</span>
+        <button class="action-btn primary" onclick="copyAllPaths()">📋 全パスをコピー</button>
+      </div>
+      <div id="resultsContainer" class="results-container">
+        <p class="placeholder-text">検索結果がここに表示されます</p>
+      </div>
+    </main>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
