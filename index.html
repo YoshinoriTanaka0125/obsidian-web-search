@@ -40,7 +40,10 @@
 
       <!-- Filter Section -->
       <section class="filter-section">
-        <h3>🔧 フィルタ (カンマ区切りで複数可)</h3>
+        <div class="filter-header">
+          <h3>🔧 フィルタ (カンマ区切りで複数可)</h3>
+          <button class="reset-btn" onclick="resetFilters()" title="フィルタをリセット">リセット</button>
+        </div>
         <div class="filter-inputs">
           <label>
             <span>フォルダで絞り込み (OR)</span>
@@ -67,19 +70,15 @@
         <div class="settings-content">
           <label>
             API Key:
-            <input type="password" id="apiKey" value="eefb15fdd6acca89528f15231b3932baa1c609fd1dc64c283f41684acbfff805">
+            <input type="password" id="apiKey" placeholder="config.jsから読み込み">
           </label>
           <label>
             API URL:
-            <input type="text" id="apiUrl" value="http://127.0.0.1:27123">
+            <input type="text" id="apiUrl" placeholder="config.jsから読み込み">
           </label>
           <label>
             Path Mappings (JSON):
-            <textarea id="pathMappings" rows="3" placeholder='{"projects/": "C:\\Users\\yoshi\\projects\\"}'>{
-  "projects/": "C:\\Users\\yoshi\\projects\\",
-  "Claude/": "C:\\Users\\yoshi\\.claude\\",
-  "Documents/": "D:\\Users\\yoshi\\OneDrive\\Documents\\"
-}</textarea>
+            <textarea id="pathMappings" rows="3" placeholder='{"projects/": "C:\\Users\\yoshi\\projects\\"}'></textarea>
           </label>
           <label>
             デフォルト除外フォルダ (改行区切り):
@@ -111,6 +110,7 @@
   <!-- Toast Notification -->
   <div id="toast" class="toast hidden"></div>
 
+  <script src="config.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

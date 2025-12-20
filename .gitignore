@@ -14,3 +14,6 @@ Thumbs.db
 # Local development
 .env
 .env.local
+
+# Environment-specific config
+config.js

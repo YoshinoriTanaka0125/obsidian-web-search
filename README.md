@@ -22,14 +22,27 @@ A web-based search interface for Obsidian vaults using the Local REST API and Sm
 1. Install and enable the Local REST API plugin in Obsidian
 2. Configure the plugin to use HTTP mode (port 27123)
 3. Copy your API key from the plugin settings
-4. Open `index.html` in a web browser
-5. Paste your API key in the Settings section
+4. Copy `config.sample.js` to `config.js`
+5. Edit `config.js` with your API key and path mappings
+6. Open `index.html` in a web browser
 
 ## Configuration
 
-### API Settings
-- **API Key**: Your Local REST API key
-- **API URL**: Default is `http://127.0.0.1:27123`
+Settings are stored in `config.js` (not synced between environments).
+
+### config.js Example
+```javascript
+const CONFIG = {
+  apiKey: 'your-api-key-here',
+  apiUrl: 'http://127.0.0.1:27123',
+  pathMappings: {
+    'projects/': 'C:\\Users\\USERNAME\\projects\\',
+    'Documents/': 'D:\\Users\\USERNAME\\Documents\\'
+  },
+  excludeFolders: [],
+  resultLimit: 0  // 0 = unlimited
+};
+```
 
 ### Path Mappings
 JSON object to convert Obsidian paths to local paths:

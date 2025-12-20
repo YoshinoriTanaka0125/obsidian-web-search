@@ -31,7 +31,7 @@ const resizeHandle = document.getElementById('resizeHandle');
 
 // Initialize
 document.addEventListener('DOMContentLoaded', () => {
-  // Load saved settings from localStorage
+  // Load settings: localStorage overrides config.js defaults
   const savedApiKey = localStorage.getItem('obsidian_api_key');
   const savedApiUrl = localStorage.getItem('obsidian_api_url');
   const savedPathMappings = localStorage.getItem('obsidian_path_mappings');
@@ -39,6 +39,16 @@ document.addEventListener('DOMContentLoaded', () => {
   const savedResultLimit = localStorage.getItem('obsidian_result_limit');
   const savedSidebarWidth = localStorage.getItem('obsidian_sidebar_width');
 
+  // Apply config.js defaults first, then localStorage overrides
+  if (typeof CONFIG !== 'undefined') {
+    apiKeyInput.value = CONFIG.apiKey || '';
+    apiUrlInput.value = CONFIG.apiUrl || '';
+    pathMappingsInput.value = JSON.stringify(CONFIG.pathMappings || {}, null, 2);
+    excludeFoldersInput.value = (CONFIG.excludeFolders || []).join('\n');
+    resultLimitInput.value = CONFIG.resultLimit || '';
+  }
+
+  // Override with localStorage if available
   if (savedApiKey) apiKeyInput.value = savedApiKey;
   if (savedApiUrl) apiUrlInput.value = savedApiUrl;
   if (savedPathMappings) pathMappingsInput.value = savedPathMappings;
@@ -535,4 +545,21 @@ function formatScore(score, type) {
     // Just show raw score for now
     return `スコア: ${Math.round(score)}`;
   }
+}
+
+/**
+ * Reset all filter inputs
+ */
+function resetFilters() {
+  folderFilterInput.value = '';
+  keywordFilterInput.value = '';
+  excludeFilterInput.value = '';
+  excludeFolderFilterInput.value = '';
+
+  // Re-apply filters to show all results
+  if (currentResults.length > 0) {
+    applyFilters();
+  }
+
+  showToast('フィルタをリセットしました');
 }
